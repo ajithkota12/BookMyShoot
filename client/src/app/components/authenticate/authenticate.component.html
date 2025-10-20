@@ -1,0 +1,75 @@
+<div class="authenticate-page">
+
+  <!-- Navbar -->
+  <div class="homepage-navbar d-flex justify-content-between align-items-center p-3">
+    <h4 routerLink="/" class="mb-0">BookMyShoot</h4>
+    <button class="btn btn-outline-secondary" routerLink="/authenticate">Sign In</button>
+  </div>
+
+  <!-- Authentication Forms -->
+  <div class="authentication-form container mt-5">
+
+    <!-- LOGIN FORM -->
+    <form class="authForm" *ngIf="authType === 'login'" (ngSubmit)="login()">
+      <h2 class="mb-4">Login</h2>
+
+      <div class="form-floating mb-3 authFormInputs">
+        <input type="email" class="form-control" id="floatingLoginEmail" placeholder="name@example.com"
+               name="email" [(ngModel)]="email" required>
+        <label for="floatingLoginEmail">Email address</label>
+      </div>
+
+      <div class="form-floating mb-3 authFormInputs">
+        <input type="password" class="form-control" id="floatingLoginPassword" placeholder="Password"
+               name="password" [(ngModel)]="password" required>
+        <label for="floatingLoginPassword">Password</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Sign in</button>
+
+      <p class="mt-3 text-center">
+        Not registered? <span class="text-primary" style="cursor:pointer;" (click)="changeAuthType('register')">Register</span>
+      </p>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form class="authForm" *ngIf="authType === 'register'" (ngSubmit)="register()">
+      <h2 class="mb-4">Register</h2>
+
+      <div class="form-floating mb-3 authFormInputs">
+        <input type="text" class="form-control" id="floatingUsername" placeholder="Username"
+               name="username" [(ngModel)]="username" required>
+        <label for="floatingUsername">Username</label>
+      </div>
+
+      <div class="form-floating mb-3 authFormInputs">
+        <input type="email" class="form-control" id="floatingEmail" placeholder="name@example.com"
+               name="email" [(ngModel)]="email" required>
+        <label for="floatingEmail">Email address</label>
+      </div>
+
+      <div class="form-floating mb-3 authFormInputs">
+        <input type="password" class="form-control" id="floatingPassword" placeholder="Password"
+               name="password" [(ngModel)]="password" required>
+        <label for="floatingPassword">Password</label>
+      </div>
+
+      <div class="form-floating mb-3 authFormInputs">
+        <select class="form-control" id="floatingUserType" name="userType" [(ngModel)]="userType" required>
+          <option value="" disabled selected>Choose user type</option>
+          <option value="user">User</option>
+          <option value="photographer">Photographer</option>
+          <option value="admin">Admin</option>
+        </select>
+        <label for="floatingUserType">User Type</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Sign up</button>
+
+      <p class="mt-3 text-center">
+        Already registered? <span class="text-primary" style="cursor:pointer;" (click)="changeAuthType('login')">Login</span>
+      </p>
+    </form>
+
+  </div>
+</div>

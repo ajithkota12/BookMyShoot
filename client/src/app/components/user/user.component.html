@@ -1,0 +1,115 @@
+<div class="user-home-page">
+
+  <div class="navbar-main">
+    <h3>BookMyShoot</h3>
+
+    <div class="navbar-options">
+      <p [ngClass]="userDisplayContent === 'home' ? 'selected' : ''" 
+         (click)="userDisplayContent = 'home'">Home</p>
+      <p [ngClass]="userDisplayContent === 'appointments' ? 'selected' : ''"  
+         (click)="userDisplayContent = 'appointments'">Appointments</p>
+    </div>
+
+    <button (click)="logout()">Logout</button>
+  </div>
+
+  <div class="user-home-container">
+    <div class="user-home-header">
+      <h4>{{ username }}</h4>
+    </div>
+
+    <!-- Available Photographers -->
+    <div class="user-home-body" *ngIf="userDisplayContent === 'home'">
+      <h3>Available Photographers</h3>
+      <div class="photographers-list">
+        <div *ngFor="let photographer of availablephotographers">
+          <div class="photographer">
+            <h4>{{ photographer.photographerName }}</h4>
+            <p><b>Camera Name: </b>{{ photographer.cameraname }}</p>
+            <p><b>Experience: </b>{{ photographer.experience }} years</p>
+            <p><b>Studio: </b>{{ photographer.studio }}</p>
+            <p><b>Address: </b>{{ photographer.address }}</p>
+            <p><b>Timings: </b>{{ photographer.availableFrom }} - {{ photographer.availableTo }}</p>
+            <p><b>Fee (min 3hrs): </b>&#8377; {{ photographer.fee }}/-</p>
+
+            <button *ngIf="bookingphotographerId !== photographer._id" 
+                    (click)="bookingphotographerId = photographer._id" 
+                    mat-raised-button color="primary">Book now</button>
+
+            <div *ngIf="bookingphotographerId === photographer._id">
+              
+              <div class="form-floating mt-2">
+                <input type="datetime-local" class="form-control" 
+                       id="floatingDateTime" 
+                       [(ngModel)]="bookingDateTime">
+                <label for="floatingDateTime">Select Date & Time</label>
+              </div>
+
+              <div class="form-floating mt-2">
+                <input type="number" class="form-control" min="1" 
+                       id="bookingDuration" 
+                       [(ngModel)]="bookingDuration" 
+                       (ngModelChange)="updatePrice(photographer.fee)">
+                <label for="bookingDuration">Duration</label>
+              </div>
+
+              <div class="mt-2">
+                <label for="durationType" class="form-label">Duration Type</label>
+                <select class="form-select" id="durationType"
+                        [(ngModel)]="bookingDurationType" 
+                        (change)="updatePrice(photographer.fee)"
+                        title="Select duration type">
+                  <option value="hours">Hours</option>
+                  <option value="days">Days</option>
+                </select>
+              </div>
+
+              <p class="mt-2"><b>Total Price: </b> &#8377; {{ calculatedPrice }}</p>
+
+              <button mat-raised-button color="primary" 
+                      (click)="handleBooking(photographer)">
+                Confirm Booking
+              </button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Appointments -->
+    <div class="user-home-body" *ngIf="userDisplayContent === 'appointments'">
+      <h3>Appointments</h3>
+      <div class="appointments-list">
+        <div *ngFor="let booking of bookings" class="appointment">
+          <span>
+            <h5>Studio</h5>
+            <p>{{ booking.studio }}</p>
+          </span>
+          <span>
+            <h5>Address</h5>
+            <p>{{ booking.address }}</p>
+          </span>
+          <span>
+            <h5>Photographer</h5>
+            <p>{{ booking.photographerName }}</p>
+          </span>
+          <span>
+            <h5>Date & Time</h5>
+            <p>{{ booking.date }} - {{ booking.time }}</p>
+          </span>
+          <span>
+            <h5>Status</h5>
+            <p>{{ booking.status }}</p>
+          </span>
+          <button *ngIf="booking.status === 'Accepted'" 
+                  mat-raised-button color="warn" 
+                  (click)="cancelBooking(booking._id)">Cancel</button>
+          <h4 *ngIf="booking.status !== 'Accepted'">Cancelled</h4>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

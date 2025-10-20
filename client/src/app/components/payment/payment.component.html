@@ -1,0 +1,59 @@
+<div class="payment-page">
+  <h2>Complete Your Payment</h2>
+  <p class="amount">Amount to Pay: ₹{{ amount }}</p>
+
+  <!-- Payment Options -->
+  <div *ngIf="!showSuccess">
+    <h4>Select Payment Method</h4>
+    <div class="payment-methods mb-3">
+      <button class="btn btn-outline-primary me-2" (click)="selectedMethod = 'upi'">UPI Apps</button>
+      <button class="btn btn-outline-success" (click)="selectedMethod = 'card'">Credit / Debit Card</button>
+    </div>
+
+    <!-- UPI Option -->
+    <div *ngIf="selectedMethod === 'upi'" class="upi-section mt-3">
+      <label>Select UPI App:</label>
+      <select title="Select UPI App" [(ngModel)]="selectedUpiApp" class="form-select">
+        <option value="" disabled selected>Select UPI App</option>
+        <option value="Google Pay">Google Pay</option>
+        <option value="PhonePe">PhonePe</option>
+        <option value="Paytm">Paytm</option>
+        <option value="BHIM UPI">BHIM UPI</option>
+      </select>
+
+      <div *ngIf="selectedUpiApp" class="mt-3">
+        <p>You selected <strong>{{ selectedUpiApp }}</strong></p>
+        <p>Amount: ₹{{ amount }}</p>
+        <button class="btn btn-primary" (click)="confirmPay()">Pay with {{ selectedUpiApp }}</button>
+      </div>
+    </div>
+
+    <!-- Credit / Debit Card Option -->
+    <div *ngIf="selectedMethod === 'card'" class="card-section mt-3">
+      <label>Card Number</label>
+      <input type="text" maxlength="16" [(ngModel)]="cardNumber" class="form-control" placeholder="XXXX XXXX XXXX XXXX">
+
+      <div class="row mt-2">
+        <div class="col">
+          <label>Expiry Date</label>
+          <input type="text" [(ngModel)]="expiry" class="form-control" placeholder="MM/YY">
+        </div>
+        <div class="col">
+          <label>CVV</label>
+          <input type="password" maxlength="3" [(ngModel)]="cvv" class="form-control" placeholder="123">
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <p>Amount: ₹{{ amount }}</p>
+        <button class="btn btn-success" (click)="confirmPay()">Pay Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="showSuccess" class="success-message mt-3">
+    <h3>✅ Payment Successful!</h3>
+    <p>Thank you for your payment of ₹{{ amount }}</p>
+  </div>
+</div>

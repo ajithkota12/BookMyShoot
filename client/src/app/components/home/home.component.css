@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.homePage {
+  width: 100%;
+  height: fit-content;
+  overflow-x: hidden;
+}
+
+/* -------- Navbar -------- */
+.homepage-navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #fff;
+  height: 10vh;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 999;
+}
+
+.homepage-navbar h4 {
+  color: #38a3b3;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.homepage-navbar button {
+  font-size: 0.9rem;
+  padding: 5px 20px;
+}
+
+/* -------- Hero Section -------- */
+.hero-container {
+  margin-top: 10vh; /* offset navbar height */
+  height: 80vh;
+  background: url('../../../assets/home-bg.png') center center no-repeat;
+  background-size: contain; /* ✅ change from 'cover' to 'contain' */
+  background-color: #fff;   /* background behind transparent image */
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* places button at bottom */
+  position: relative;
+}
+
+.hero-container button {
+  margin-bottom: 5vh;
+  padding: 12px 35px;
+  border-radius: 0.4rem;
+  border: 1.5px solid #38a3b3;
+  background-color: #fff;
+  color: #38a3b3;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.hero-container button:hover {
+  border: 1.5px solid #388b97;
+  background-color: #38a3b3;
+  color: #f5fdfe;
+}
+
+/* -------- About Section -------- */
+.home-about {
+  margin-top: 10vh;
+  padding: 0 2vw 5vh 2vw;
+}
+
+.home-about h1 {
+  text-align: center;
+  margin-bottom: 5vh;
+  color: #297581;
+}
+
+.home-about div {
+  margin: 0 2vw;
+  text-align: justify;
+}

@@ -1,0 +1,117 @@
+<div class="admin-home-page">
+
+  <div class="navbar-main">
+    <h3>BookMyShoot</h3>
+
+    <div class="navbar-options">
+      <p [ngClass]="adminDisplayContent === 'photographers' ? 'selected' : ''" 
+         (click)="adminDisplayContent = 'photographers'">Photographers</p>
+      <p [ngClass]="adminDisplayContent === 'approvals' ? 'selected' : ''" 
+         (click)="adminDisplayContent = 'approvals'">Approval Requests</p>
+      <p [ngClass]="adminDisplayContent === 'users' ? 'selected' : ''" 
+         (click)="adminDisplayContent = 'users'">Users</p>
+      <p [ngClass]="adminDisplayContent === 'appointments' ? 'selected' : ''" 
+         (click)="adminDisplayContent = 'appointments'">Appointments</p>
+    </div>
+
+    <button (click)="logout()">Logout</button>
+  </div>
+
+  <div class="admin-home-container">
+    <div class="admin-home-header">
+      <h4>Admin</h4>
+    </div>
+
+    <!-- Photographers list -->
+    <div class="admin-home-body" *ngIf="adminDisplayContent === 'photographers'">
+      <h3>Available Photographers</h3>
+      <div class="photographer-list">
+        <div *ngFor="let photographer of availablePhotographers">
+          <div class="photographer">
+            <h4>{{ photographer.photographerName }}</h4>
+            <p><b>Camera Name:</b> {{ photographer.cameraName }}</p>
+            <p><b>Experience:</b> {{ photographer.experience }} years</p>
+            <p><b>Studio:</b> {{ photographer.studio }}</p>
+            <p><b>Address:</b> {{ photographer.address }}</p>
+            <p><b>Timings:</b> {{ photographer.availableFrom }} - {{ photographer.availableTo }}</p>
+            <p><b>Fee:</b> ₹{{ photographer.fee }}/-</p>
+            <button mat-raised-button color="warn" (click)="suspendPhotographer(photographer._id)">Suspend</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Approval requests -->
+    <div class="admin-home-body" *ngIf="adminDisplayContent === 'approvals'">
+      <h3>Approval Requests</h3>
+      <div class="photographer-list">
+        <div *ngFor="let photographer of approvalPhotographers">
+          <div class="photographer">
+            <h4>{{ photographer.photographerName }}</h4>
+            <p><b>Camera Name:</b> {{ photographer.cameraName }}</p>
+            <p><b>Experience:</b> {{ photographer.experience }} years</p>
+            <p><b>Studio:</b> {{ photographer.studio }}</p>
+            <p><b>Address:</b> {{ photographer.address }}</p>
+            <p><b>Timings:</b> {{ photographer.availableFrom }} - {{ photographer.availableTo }}</p>
+            <p><b>Fee:</b> ₹{{ photographer.fee }}/-</p>
+            <button mat-raised-button color="primary" (click)="approvePhotographer(photographer._id)">Approve</button>
+          </div>
+        </div>
+        <p *ngIf="approvalPhotographers.length === 0">No requests..</p>
+      </div>
+    </div>
+
+    <!-- Users -->
+    <div class="admin-home-body" *ngIf="adminDisplayContent === 'users'">
+      <h3>Users</h3>
+      <div class="user-list">
+        <div *ngFor="let user of users" class="user-item">
+          <span>
+            <h5>Username</h5>
+            <p>{{ user.username }}</p>
+          </span>
+          <span>
+            <h5>Email</h5>
+            <p>{{ user.email }}</p>
+          </span>
+          <span>
+            <h5>User Type</h5>
+            <p>{{ user.usertype }}</p>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointments -->
+    <div class="admin-home-body" *ngIf="adminDisplayContent === 'appointments'">
+      <h3>Appointments</h3>
+      <div class="appointments-list">
+        <div class="appointment" *ngFor="let booking of bookings">
+          <span>
+            <h5>Client Name</h5>
+            <p>{{ booking.userName }}</p>
+          </span>
+          <span>
+            <h5>Photographer</h5>
+            <p>{{ booking.photographerName }}</p>
+          </span>
+          <span>
+            <h5>Studio</h5>
+            <p>{{ booking.studio }}</p>
+          </span>
+          <span>
+            <h5>Date & Time</h5>
+            <p>{{ booking.date }} - {{ booking.time }}</p>
+          </span>
+          <span>
+            <h5>Status</h5>
+            <p>{{ booking.status }}</p>
+          </span>
+          <button *ngIf="booking.status === 'Accepted'" mat-raised-button color="warn" (click)="cancelBooking(booking._id)">Cancel</button>
+          <h4 *ngIf="booking.status !== 'Accepted'">Cancelled</h4>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
